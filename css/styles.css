@@ -1,6 +1,6 @@
 :root {
   --negro: #0a0a0a;
-  --azul: #1d4bff;
+  --naranja: #ff961d;
 }
 
 *{
@@ -33,8 +33,8 @@ a {
   display: flex;
   gap: 2rem;
 }
-.azul {
-  color: var(--azul);
+.naranja {
+  color: var(--naranja);
 }
 
  /*PORTADA */
@@ -86,5 +86,5 @@ a {
 }
 
 .boton:hover {
-  background: var(--azul);
+  background: var(--naranja);
 }
