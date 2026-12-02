@@ -19,6 +19,7 @@ a {
 }
 
 
+/* BARRA */
 .nav {
   display: flex;
   justify-content: space-between;
@@ -36,7 +37,7 @@ a {
   color: var(--azul);
 }
 
-
+ /*PORTADA */
 .hero {
   text-align: center;
   margin-bottom: 3rem;
@@ -50,4 +51,40 @@ a {
 .hero p {
   color: #5b5f6b;
   font-size: 1.1rem;
+}
+
+
+/*CREO 2 CARDS. UNA POR SIMULADOR*/
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.card {
+  background: #f4f5f8;
+  border-radius: 16px;
+  padding: 2rem;
+}
+
+.card h2 {
+  font-size: 1.6rem;
+}
+
+.card p {
+  color: #5b5f6b;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.boton {
+  display: inline-block;
+  background: var(--negro);
+  color: white;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+}
+
+.boton:hover {
+  background: var(--azul);
 }
