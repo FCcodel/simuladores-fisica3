@@ -20,15 +20,19 @@ for (const simbolo in MATERIALES) {
 
 function actualizar() {
 
+    //Asigno las variables 
+
     const lambda= Number(sliderLambda.value);
-    const energia = energiaFoton(lambda);
     const phi = MATERIALES[selectMaterial.value].phi;
+
+    //calculo
+    const energia = energiaFoton(lambda);
     const kmax  = energiaCineticaMax(lambda,phi);
     const frenado = potencialFrenado(lambda, phi);
     const corte = lambdaCorte(phi);
 
 
-
+    //muestro en pantalla 
     textoLambda.textContent = lambda;
     textoEnergia.textContent = energia.toFixed(2);
     textoPhi.textContent = phi;
@@ -36,7 +40,14 @@ function actualizar() {
     textoFrenado.textContent = frenado.toFixed(2);
     textoCorte.textContent = corte.toFixed(2);
 
+    //indico si hay emision o no
 
+    if (hayEmision(lambda,phi)){
+
+        textoMensaje.textContent = "Se emiten fotoelectrones";
+    } else {
+            textoMensaje.textContent = "No se emiten fotoelectrones: el fotón incidente no tiene energía suficiente";   
+    }
 
 }
 
