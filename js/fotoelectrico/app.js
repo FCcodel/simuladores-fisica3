@@ -12,7 +12,7 @@ function actualizar() {
     const energia = energiaFoton(lambda);
 
     textoLambda.textContent = lambda;
-    textoEnergia.textContent = energia;
+    textoEnergia.textContent = energia.toFixed(2);
 
 }
 
