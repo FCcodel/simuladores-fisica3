@@ -53,6 +53,7 @@ function actualizar() {
 
 //puedo mover la barra varias veces.. recalculo. 
 sliderLambda.addEventListener("input", actualizar);
+selectMaterial.addEventListener("change", actualizar);
 
 
 //invoco al abrir la pantalla inicial 
