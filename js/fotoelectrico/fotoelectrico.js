@@ -1,6 +1,19 @@
 //Efecto Fotoelectrico. Uso eV para la energia y nanometros para longitudes de onda. 
 
 
+// Tabla 40.1 del Serway: función trabajo φ de algunos metales 
+const MATERIALES = {
+  Na: { nombre: "Sodio",    phi: 2.46 },
+  Al: { nombre: "Aluminio", phi: 4.08 },
+  Pb: { nombre: "Plomo",    phi: 4.14 },
+  Zn: { nombre: "Zinc",     phi: 4.31 },
+  Fe: { nombre: "Hierro",   phi: 4.50 },
+  Cu: { nombre: "Cobre",    phi: 4.70 },
+  Ag: { nombre: "Plata",    phi: 4.73 },
+  Pt: { nombre: "Platino",  phi: 6.35 },
+};
+
+
 // Energía del fotón: E = h·f -->  h·c / λ
 function energiaFoton(lamda){
 
