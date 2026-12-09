@@ -7,6 +7,8 @@
  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+
 <nav class="nav"> 
     <a href="index.html"><strong>Física</strong>Cuántica</a>
  <div class="nav__links">  
@@ -15,11 +17,19 @@
       <a href="orbitales.html">Orbitales del átomo de hidrógeno</a>
     </div>
   </nav>
-  <main>
-  <h1>Efecto fotoeléctrico</h1>
-</html>
+
+<main>
+    <h1>Efecto fotoeléctrico</h1>
+
+    <label for="lambda">Longitud de onda: <span id="lambda-valor">300</span> nm</label>
+    <input type="range" id="lambda" min="100" max="800" value="300">
+
+    <p>Energía del fotón: <span id="energia">—</span> eV</p>
+  </main>
+
   <script src="js/constantes.js"></script>
   <script src="js/fotoelectrico/fotoelectrico.js"></script>
+  <script src="js/fotoelectrico/app.js"></script>
 
 </body>
 </html>
