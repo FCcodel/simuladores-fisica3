@@ -32,11 +32,11 @@ function actualizar() {
     textoLambda.textContent = lambda;
     textoEnergia.textContent = energia.toFixed(2);
     textoPhi.textContent = phi;
-    textoKmax.textContent = kmax;
-    textoFrenado.textContent = frenado;
-    textoCorte.textContent = corte;
+    textoKmax.textContent = kmax.toFixed(2);
+    textoFrenado.textContent = frenado.toFixed(2);
+    textoCorte.textContent = corte.toFixed(2);
 
-    
+
 
 }
 
