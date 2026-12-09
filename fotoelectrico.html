@@ -22,9 +22,21 @@
     <h1>Efecto fotoeléctrico</h1>
 
     <label for="lambda">Longitud de onda: <span id="lambda-valor">300</span> nm</label>
-    <input type="range" id="lambda" min="100" max="800" value="300">
+    <input type="range" id="lambda" min="100" max="800" value="300">  <!-- la barra selectora que arranca en 300. -->
 
+    <label for="material">Material:</label> <!-- desplegable de materiales -->
+    <select id="material"></select>  
+
+    <!--resultados-->
     <p>Energía del fotón: <span id="energia">—</span> eV</p>
+    <p>Función trabajo φ: <span id="phi">—</span> eV</p>    
+    <p>Energía cinética máxima: <span id="kmax">—</span> eV</p>
+    <p>Potencial de frenado: <span id="frenado">—</span> V</p>
+    <p>Longitud de onda de corte: <span id="corte">—</span> nm</p>
+    <p id="mensaje"></p>
+
+
+
   </main>
 
   <script src="js/constantes.js"></script>
