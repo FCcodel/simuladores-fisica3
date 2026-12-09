@@ -9,6 +9,41 @@ function energiaFoton(lamda){
 }
 
 //energía cinética máxima posible del electron al abandonar la superficie metálica
+// Si da negativa, el fotón no alcanza para efecto fotoelectrico. 
+
 function energiaCineticaMax(lambda, phi) {
-  return energiaFoton(lambda) - phi;
+  return Math.max(0, energiaFoton(lambda) - phi);
 }
+
+// ¿Hay emisión? Solo si la energía del fotón supera la función trabajo.. 
+function hayEmision(lambda, phi) {
+  return energiaFoton(lambda) > phi;
+}
+
+// Longitud de onda de corte: λc = h·c / φ
+// Es la λ más larga que todavía arranca electrones
+function lambdaCorte(phi) {
+  return hc / phi;
+}
+
+// Frecuencia: f = c / λ   (λ en nm → se pasa a metros con 10^-9)
+function frecuencia(lambda) {
+  return c / (lambda * 1e-9);
+}
+
+// Potencial de frenado: e·ΔVs = K_máx
+// En voltios vale lo mismo que K_máx en eV.. el potencial de frenado da el mismo número que K máx porque e·ΔVs = K máx.
+function potencialFrenado(lambda, phi) {
+  return energiaCineticaMax(lambda, phi);
+}
+
+
+
+
+/* pruebas
+energiaCineticaMax(600, 2.46)	- 0 -	la luz roja no arranca electrones del sodio
+hayEmision(300, 2.46)	-true-	la luz UV sí
+hayEmision(600, 2.46)	-false-	la roja no
+lambdaCorte(2.46)	-504.06…	-el 504 nm del Ejemplo 40.3 ✅
+frecuencia(300)	-1e15-	10¹⁵ Hz, luz ultravioleta
+*/
