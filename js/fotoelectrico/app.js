@@ -18,6 +18,7 @@ for (const simbolo in MATERIALES) {
 }
 
 
+
 const grafico = new Chart(document.getElementById("grafico"), {   //creo el grafico 
 type: "scatter",
   data: {
@@ -29,6 +30,7 @@ type: "scatter",
         borderColor: "#ff961d",
         borderWidth: 3,
         pointRadius: 0,
+        pointStyle: "line",
       },
       {
         label: "Extrapolación (no hay emisión)",
@@ -37,19 +39,27 @@ type: "scatter",
         borderColor: "#ff961d",
         borderDash: [6, 6],
         pointRadius: 0,
+        pointStyle: "line",
       },
       {
         label: "Luz incidente",
         data: [],
         backgroundColor: "#0a0a0a",
         pointRadius: 7,
+        pointStyle: "circle",
       },
     ],
   },
   options: {
+    plugins: {
+      legend: {
+        labels: { usePointStyle: true, pointStyle: "line" }, 
+      },
+    },
+
     scales: {
       x: { min: 0, max: 30, title: { display: true, text: "Frecuencia f (×10¹⁴ Hz)" } },  
-      y: { min: -4, max: 12, title: { display: true, text: "Energia cinetica máx. (eV)" }, grid: {
+      y: { min: -8, max: 12, title: { display: true, text: "Energia cinetica máx. (eV)" }, grid: {
           color:     (ctx) => ctx.tick.value === 0 ? "#0a0a0a" : "#e4e6ee",
           lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1,
         },
