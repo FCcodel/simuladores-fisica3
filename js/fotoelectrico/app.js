@@ -55,7 +55,7 @@ type: "scatter",
 });
 
 function actualizarGrafico(lambda, phi) {
-  const fc     = frecuencia(lambdaCorte(phi)/ 1e14) ;  // frecuencia de corte
+  const fc     = frecuencia(lambdaCorte(phi))/ 1e14 ;  // frecuencia de corte
   const fMax   = 30;                                   // borde derecho del gráfico
   const fLuz   = frecuencia(lambda) / 1e14 ;            // frecuencia de tu luz
 
@@ -115,6 +115,8 @@ function actualizar() {
              textoMensaje.className = "mensaje no";
     }
 
+    actualizarGrafico(lambda, phi);
+
 }
 
 //puedo mover la barra varias veces.. recalculo. 
@@ -124,7 +126,6 @@ selectMaterial.addEventListener("change", actualizar);
 
 //invoco al abrir la pantalla inicial 
 actualizar();
-actualizarGrafico(lambda, phi);
 
 
 
