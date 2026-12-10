@@ -45,8 +45,10 @@ function actualizar() {
     if (hayEmision(lambda,phi)){
 
         textoMensaje.textContent = "Se emiten fotoelectrones";
+         textoMensaje.className = "mensaje si";
     } else {
             textoMensaje.textContent = "No se emiten fotoelectrones: el fotón incidente no tiene energía suficiente";   
+             textoMensaje.className = "mensaje no";
     }
 
 }
