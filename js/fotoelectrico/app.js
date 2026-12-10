@@ -131,6 +131,8 @@ function actualizar() {
     }
 
     actualizarGrafico(lambda, phi);
+    configurarAnimacion(kmax, hayEmision(lambda, phi));
+
 
 }
 
@@ -141,7 +143,6 @@ selectMaterial.addEventListener("change", actualizar);
 
 //invoco al abrir la pantalla inicial 
 actualizar();
-
 
 
 
