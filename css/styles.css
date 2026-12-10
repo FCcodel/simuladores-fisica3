@@ -107,6 +107,7 @@ a {
   background: #f4f5f8;
   border-radius: 16px;
   padding: 1.5rem;
+  align-self: start;
 }
 
 .panel h2 {
@@ -123,7 +124,7 @@ input[type="range"] {
 /* Tarjetitas de resultados: se acomodan solas en filas */
 .resultados {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
 }
 
@@ -173,4 +174,18 @@ input[type="range"] {
   padding: 0.5rem;
   border-radius: 8px;
   border: 1px solid #ccc;
+}
+
+/**/
+
+.grafico-caja {
+  margin-top: 1.5rem;
+  border: 1px solid #e4e6ee;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.grafico-caja h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
 }
