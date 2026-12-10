@@ -1,3 +1,9 @@
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
 :root {
   --negro: #0a0a0a;
   --naranja: #ff961d;
