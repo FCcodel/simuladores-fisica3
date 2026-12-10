@@ -18,6 +18,70 @@ for (const simbolo in MATERIALES) {
 }
 
 
+const grafico = new Chart(document.getElementById("grafico"), {   //creo el grafico 
+type: "scatter",
+  data: {
+    datasets: [   // cada data set es una recta 
+      {
+        label: "Energia cinetica máxima = h·f − φ",
+        data: [],
+        showLine: true,
+        borderColor: "#ff961d",
+        borderWidth: 3,
+        pointRadius: 0,
+      },
+      {
+        label: "Extrapolación (no hay emisión)",
+        data: [],
+        showLine: true,
+        borderColor: "#ff961d",
+        borderDash: [6, 6],
+        pointRadius: 0,
+      },
+      {
+        label: "Luz incidente",
+        data: [],
+        backgroundColor: "#0a0a0a",
+        pointRadius: 7,
+      },
+    ],
+  },
+  options: {
+    scales: {
+      x: { min: 0, max: 30, title: { display: true, text: "Frecuencia f (×10¹⁴ Hz)" } },  
+      y: { min: -7, max: 11, title: { display: true, text: "Energia cinetica máx. (eV)" } },
+    },
+  },
+});
+
+function actualizarGrafico(lambda, phi) {
+  const fc     = frecuencia(lambdaCorte(phi)/ 1e14) ;  // frecuencia de corte
+  const fMax   = 30;                                   // borde derecho del gráfico
+  const fLuz   = frecuencia(lambda) / 1e14 ;            // frecuencia de tu luz
+
+  // Recta llena: desde fc (donde K = 0) hasta el borde
+  grafico.data.datasets[0].data = [
+    { x: fc,   y: 0 },
+    { x: fMax, y: hEv * fMax * 1e14 - phi },
+  ];
+
+  // Recta punteada: desde f = 0 (donde K = −φ) hasta fc
+  grafico.data.datasets[1].data = [
+    { x: 0,  y: -phi },  //es el punto donde la recta corta el eje vertical
+    { x: fc, y: 0 },
+  ];
+
+  // El punto de la luz incidente
+  grafico.data.datasets[2].data = [
+    { x: fLuz, y: energiaCineticaMax(lambda, phi) },
+  ];
+
+  grafico.update();
+
+} 
+
+
+
 function actualizar() {
 
     //Asigno las variables 
@@ -60,6 +124,7 @@ selectMaterial.addEventListener("change", actualizar);
 
 //invoco al abrir la pantalla inicial 
 actualizar();
+actualizarGrafico(lambda, phi);
 
 
 
