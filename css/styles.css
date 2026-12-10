@@ -194,3 +194,9 @@ input[type="range"] {
   gap: 3rem;
   align-self: start;
 }
+
+#tubo {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
