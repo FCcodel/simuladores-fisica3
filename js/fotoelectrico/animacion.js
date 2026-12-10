@@ -5,7 +5,7 @@ const ctx = canvasTubo.getContext("2d");
 
 
 const emisor_x   = 200;
-const colector_x = 620;
+const colector_x = 610;
 const placa_arriba = 90;
 const placa_alto   = 120;
 
