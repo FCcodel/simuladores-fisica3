@@ -57,6 +57,6 @@ function potencialFrenado(lambda, phi) {
 energiaCineticaMax(600, 2.46)	- 0 -	la luz roja no arranca electrones del sodio
 hayEmision(300, 2.46)	-true-	la luz UV sí
 hayEmision(600, 2.46)	-false-	la roja no
-lambdaCorte(2.46)	-504.06…	-el 504 nm del Ejemplo 40.3 ✅
+lambdaCorte(2.46)	-504.06…  - el Ejemplo 40.3 
 frecuencia(300)	-1e15-	10¹⁵ Hz, luz ultravioleta
 */
