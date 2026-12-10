@@ -54,6 +54,7 @@ a {
 }
 
 
+
 /*CREO 2 CARDS. UNA POR SIMULADOR*/
 
 .cards {
@@ -147,3 +148,23 @@ input[type="range"] {
 
 .mensaje.si { background: #e3f7e8; color: #1b7a3a; }
 .mensaje.no { background: #fde8e8; color: #b42318; }
+
+
+
+.panel label {
+  display: block;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+.panel input,
+.panel select {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+.panel select {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
