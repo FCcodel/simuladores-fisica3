@@ -107,7 +107,6 @@ a {
   background: #f4f5f8;
   border-radius: 16px;
   padding: 1.5rem;
-  align-self: start;
 }
 
 .panel h2 {
@@ -157,7 +156,6 @@ input[type="range"] {
 .mensaje.no { background: #fde8e8; color: #b42318; }
 
 
-
 .panel label {
   display: block;
   margin-top: 1rem;
@@ -188,4 +186,11 @@ input[type="range"] {
 .grafico-caja h3 {
   font-size: 1rem;
   margin-bottom: 0.5rem;
+}
+
+.controles {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-self: start;
 }

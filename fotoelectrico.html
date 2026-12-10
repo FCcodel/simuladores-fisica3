@@ -22,17 +22,20 @@
     <h1>Efecto fotoeléctrico</h1>
     <div class="sim">
 
-      <!-- Columna izquierda: controles -->
-      <section class="panel">
-        <h2>Elegí el material y la longitud de onda de la luz incidente </h2>
+      <div class="controles"> 
+          <section class="panel">
+          <h2>Luz incidente</h2>
+          <label for="lambda">Longitud de onda λ: <span id="lambda-valor">300</span> nm</label>
+          <input type="range" id="lambda" min="100" max="800" value="300">  <!-- la barra selectora que arranca en 300. -->
+        </section>
+
+        <section class="panel">
+          <h2>Elegí el material de la placa</h2>
+          <label for="material">Material:</label>  
+          <select id="material"></select>   <!-- desplegable de materiales -->
         
-        <label for="lambda">Longitud de onda: <span id="lambda-valor">300</span> nm</label>
-        <input type="range" id="lambda" min="100" max="800" value="300">  <!-- la barra selectora que arranca en 300. -->
-        
-        <label for="material">Material:</label> <!-- desplegable de materiales -->
-        <select id="material"></select>
-      
-      </section>
+        </section>  
+      </div>
 
       <section>
         <div class="resultados">
@@ -60,7 +63,7 @@
 
         <p id="mensaje" class="mensaje"></p>
        <div class="grafico-caja">
-        <h3>Energia cinetica máxima en función de la frecuencia</h3>
+        <h3>Energía cinética máxima en función de la frecuencia</h3>
           <canvas id="grafico"></canvas>
        </div> 
 

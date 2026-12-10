@@ -44,7 +44,7 @@ type: "scatter",
       {
         label: "Luz incidente",
         data: [],
-        backgroundColor: "#0a0a0a",
+        backgroundColor: "#0c0b0b",
         pointRadius: 7,
         pointStyle: "circle",
       },
@@ -53,7 +53,7 @@ type: "scatter",
   options: {
     plugins: {
       legend: {
-        labels: { usePointStyle: true, pointStyle: "line" }, 
+        labels: { usePointStyle: true }, 
       },
     },
 
