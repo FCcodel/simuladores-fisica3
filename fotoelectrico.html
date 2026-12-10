@@ -22,6 +22,7 @@
     <h1>Efecto fotoeléctrico</h1>
     <div class="sim">
 
+      <!-- columna IZQUIERDA -->      
       <div class="controles"> 
           <section class="panel">
           <h2>Luz incidente</h2>
@@ -37,43 +38,50 @@
         </section>  
       </div>
 
-        <div class="grafico-caja">
-          <h3>El experimento</h3>
-          <canvas id="tubo" width="800" height="300"></canvas>
-        </div>
-       
-        <div class="grafico-caja">
-        <h3>Energía cinética máxima en función de la frecuencia</h3>
-          <canvas id="grafico"></canvas>
-       </div> 
+       <!-- columna DERECHA -->   
 
       <section>
-        <div class="resultados">
-          <div class ="dato">
-            <span class="dato__titulo">Energía del fotón</span>
-            <span class="dato__valor"><span id="energia">—</span> eV</span>
-            </div>
-          <div class="dato">
-            <span class="dato__titulo">Función trabajo φ</span>
-            <span class="dato__valor"><span id="phi">—</span> eV</span>
-          </div>
-          <div class="dato">
-            <span class="dato__titulo">Energía cinética máxima</span>
-            <span class="dato__valor"><span id="kmax">—</span> eV</span>
-          </div>
-          <div class="dato">
-            <span class="dato__titulo">Potencial de frenado</span>
-            <span class="dato__valor"><span id="frenado">—</span> V</span>
-          </div>
-          <div class="dato">
-            <span class="dato__titulo">Longitud de onda de corte </span>
-            <span class="dato__valor"><span id="corte">—</span> nm</span>
-          </div>
+      <div class="grafico-caja">
+        <h3>El experimento</h3>
+          <canvas id="tubo" width="800" height="300"></canvas>
+      </div>
+
+      <p id="mensaje" class="mensaje"></p>
+      
+      <div class="resultados">
+        <div class ="dato">
+          <span class="dato__titulo">Energía del fotón</span>
+          <span class="dato__valor"><span id="energia">—</span> eV</span>
         </div>
+        
+        <div class="dato">
+          <span class="dato__titulo">Función trabajo φ</span>
+          <span class="dato__valor"><span id="phi">—</span> eV</span>
+        </div>
+        
+        <div class="dato">
+          <span class="dato__titulo">Energía cinética máxima</span>
+          <span class="dato__valor"><span id="kmax">—</span> eV</span>
+        </div>
+        
+        <div class="dato">
+          <span class="dato__titulo">Potencial de frenado</span>
+          <span class="dato__valor"><span id="frenado">—</span> V</span>
+        </div>
+        
+        <div class="dato">
+          <span class="dato__titulo">Longitud de onda de corte </span>
+          <span class="dato__valor"><span id="corte">—</span> nm</span>
+        </div>
+        
+      </div>
 
-        <p id="mensaje" class="mensaje"></p>
-       
+      <div class="grafico-caja">
+        <h3>Energía cinética máxima en función de la frecuencia</h3>
+          <canvas id="grafico"></canvas>
+      </div> 
 
+    
 
       </section>
 

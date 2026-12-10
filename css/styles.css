@@ -120,8 +120,9 @@ input[type="range"] {
   accent-color: var(--naranja);
 }
 
-/* Tarjetitas de resultados: se acomodan solas en filas */
+/* Tarjetitas de resultados */
 .resultados {
+  margin-top: 1rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
@@ -146,7 +147,7 @@ input[type="range"] {
 
 /* Cartel de emisión: verde para emision y rojo para no emision */
 .mensaje {
-  margin-top: 1rem;
+  margin-top: 2rem;
   padding: 1rem;
   border-radius: 12px;
   font-weight: 600;
