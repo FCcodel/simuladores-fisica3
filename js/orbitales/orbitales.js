@@ -25,6 +25,7 @@ function nombreOrbital(n, l) {
 }
 
 // Z = número atómico (equivale a 1 para el hidrógeno, le pasamos el valor fijo )
+// Devuelve R que es la funcion radial para un estado determinado R(r).
 
 function funcionRadial(n, l, r, Z = 1) {
   const x = Z * r / a0;   // Zr/a₀ es factor común en todas las funciones de onda.
@@ -56,7 +57,28 @@ function probabilidadRadial(n, l, r, Z = 1) {
   return r * r * R * R;
 }
 
+//radio mas probable
+//calculo P(r), incrementando r y me quedo con el de mayor P(r) llamando a la funcion P(r)
+//devuelvo el radio mas probable donde puedo encontrar al electron. 
 
+function radioMasProbable(n, l, Z = 1) {
+
+  const incremento = 0.1;
+  let radioMasProbable = 0;
+  let probabilidadMaxima = 0;
+
+  for (let r = 0; r <= 60 ; r += incremento) {
+
+    const p = probabilidadRadial(n, l, r, Z);
+
+    if (p > probabilidadMaxima) {
+      probabilidadMaxima = p;
+      radioMasProbable = r;
+    }
+  }
+
+  return radioMasProbable;
+}
 
 
 /*
