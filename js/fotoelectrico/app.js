@@ -1,5 +1,5 @@
 
-
+// conecta con las formulas de fotoelectrico.js
 const sliderLambda = document.getElementById("lambda");
 const textoLambda = document.getElementById("lambda-valor");
 const textoEnergia = document.getElementById("energia");
