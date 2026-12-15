@@ -3,14 +3,14 @@
 
 // Tabla 40.1 del Serway: función trabajo φ de algunos metales 
 const MATERIALES = {
-  Na: { nombre: "Sodio",    phi: 2.46 },
-  Al: { nombre: "Aluminio", phi: 4.08 },
-  Pb: { nombre: "Plomo",    phi: 4.14 },
-  Zn: { nombre: "Zinc",     phi: 4.31 },
-  Fe: { nombre: "Hierro",   phi: 4.50 },
-  Cu: { nombre: "Cobre",    phi: 4.70 },
-  Ag: { nombre: "Plata",    phi: 4.73 },
-  Pt: { nombre: "Platino",  phi: 6.35 },
+  Na: { nombre: "Sodio - Na",    phi: 2.46 },
+  Al: { nombre: "Aluminio - Al", phi: 4.08 },
+  Pb: { nombre: "Plomo - Pb",    phi: 4.14 },
+  Zn: { nombre: "Zinc - Zn",     phi: 4.31 },
+  Fe: { nombre: "Hierro - Fe",   phi: 4.50 },
+  Cu: { nombre: "Cobre - Cu",    phi: 4.70 },
+  Ag: { nombre: "Plata - Ag",    phi: 4.73 },
+  Pt: { nombre: "Platino - Pt",  phi: 6.35 },
 };
 
 
