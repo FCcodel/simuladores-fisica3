@@ -49,6 +49,16 @@ const grafico = new Chart(document.getElementById("grafico"), {   //creo el graf
         pointRadius: 7,
         pointStyle: "circle",
       },
+      {
+        label: "Probabilidad entre r₁ y r₂",
+        data: [],
+        showLine: true,
+        fill: "origin",                          // rellena desde la curva hasta el eje y= 0
+        backgroundColor: "rgba(245, 156, 83, 0.3)", 
+        borderWidth: 0,                           // solo el relleno
+        pointRadius: 0,
+        pointStyle: "rect",
+      },
     ],
   },
   options: {
@@ -67,7 +77,7 @@ const grafico = new Chart(document.getElementById("grafico"), {   //creo el graf
 });
 
 //Recibe los numeros cuanticos y el radio pico que le pasa el metodo actualizar.
-function actualizarGrafico(n, l,rMax) {
+function actualizarGrafico(n, l,rMax,r1,r2) {
     const radioMax = 2* (n * n) ; // es hasta donde dibujo el eje porque si bien los radios de los estados del H son N2.a0, multiplico por 2 para que la escala permita visualizar bien el pico. sino queda una exponencial chata. 
 
      const puntos = [];
@@ -76,9 +86,22 @@ function actualizarGrafico(n, l,rMax) {
     puntos.push({ x: r, y: probabilidadRadial(n, l, r) });  // se calcula la probabilidad radial en cada r.  
   }
 
+          // area sobre la curva P(r), pero solo entre r1 y r2
+  const area = [];
+  if (r1 >= 0 && r2 > r1) {                           // mismos controles que el panel de ingreso
+    const fin = Math.min(r2, radioMax);               // hasta dónde sombrea la curva. 
+    for (let r = r1; r <= fin; r += 0.05) {
+      area.push({ x: r, y: probabilidadRadial(n, l, r) });
+    }
+    area.push({ x: fin, y: probabilidadRadial(n, l, fin) });   // el último punto, justo en xf 
+  }
+
   grafico.data.datasets[0].data = puntos;
   grafico.options.scales.x.max = radioMax;   // topeo el eje x 
   grafico.data.datasets[1].data = [{ x: rMax, y: probabilidadRadial(n, l, rMax) }];  //El circulo va en x = radio más probable, y = Probabilidad en en ese punto..
+  grafico.data.datasets[2].data = area;
+  
+  
   grafico.update();
 }
 
@@ -112,7 +135,7 @@ function actualizar() {
   }
 
 
-  actualizarGrafico(n, l,radioMasPr);
+  actualizarGrafico(n, l,radioMasPr,r1,r2);
 }
 
 
