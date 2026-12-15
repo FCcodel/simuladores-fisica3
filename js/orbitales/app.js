@@ -7,7 +7,9 @@ const selectL = document.getElementById("l");
 const textoOrbital  = document.getElementById("orbital");
 const textoEnergia = document.getElementById("energia");
 const textoRadio = document.getElementById("radioMasProbable");
-
+const estadosCuanticosN = document.getElementById("estadosCuanticosN");
+const estadosCuanticosNL = document.getElementById("estadosCuanticosNL");   
+const cantidadMovAng = document.getElementById("cantMovAng");
 
 function seleccionarL() {
   const n = Number(selectN.value);
@@ -85,6 +87,9 @@ function actualizar() {
   textoOrbital.textContent  = nombreOrbital(n, l);
   textoEnergia.textContent = energia(n).toFixed(2);
   textoRadio.textContent   = radioMasPr.toFixed(3);
+  estadosCuanticosN.textContent = 2*(n*n);
+  estadosCuanticosNL.textContent = 2*(2*l + 1);
+  cantidadMovAng.textContent =  Math.sqrt(l*(l+1));
 
   actualizarGrafico(n, l,radioMasPr);
 }
