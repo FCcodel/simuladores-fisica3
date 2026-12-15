@@ -286,3 +286,40 @@ details p {
   margin-top: 1rem;
   font-size: 1.1rem;
 }
+
+
+/*CELULAR */
+@media (max-width: 800px) {
+
+  .sim {
+    grid-template-columns: 1fr;          /* una sola columna */
+  }
+
+  .resultados {
+    grid-template-columns: 1fr 1fr;      /* tarjetitas de a 2 */
+  }
+
+  .cards {
+    grid-template-columns: 1fr;          /* cards de la portada, una abajo de la otra */
+  }
+
+  .nav {
+    flex-direction: column;              /* logo arriba, links abajo */
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .nav__links {
+    flex-wrap: wrap;                     /* si los links no entran, bajan de línea */
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  main {
+    padding: 1.5rem 1rem;
+  }
+}
