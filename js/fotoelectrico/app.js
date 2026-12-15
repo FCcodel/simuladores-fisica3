@@ -10,6 +10,7 @@ const textoFrenado = document.getElementById("frenado");
 const textoCorte = document.getElementById("corte");
 const textoMensaje = document.getElementById("mensaje");
 const textoVmax = document.getElementById("eVmax");
+const textoRegion = document.getElementById("region");
 
 for (const simbolo in MATERIALES) {
     const opcion = document.createElement("option");
@@ -112,6 +113,7 @@ function actualizar() {
     const frenado = potencialFrenado(lambda, phi);
     const corte = lambdaCorte(phi);
     const vMax = velocidadMax(lambda, phi);
+    const region = regionEspectro(lambda);
 
     //muestro en pantalla 
     textoLambda.textContent = lambda;
@@ -121,6 +123,9 @@ function actualizar() {
     textoFrenado.textContent = frenado.toFixed(2);
     textoCorte.textContent = corte.toFixed(2);
     textoVmax.textContent = (vMax / 1000).toFixed(0);
+    textoRegion.textContent = region.nombre;
+    textoRegion.style.background = region.color;
+
     //indico si hay emision o no
 
     if (hayEmision(lambda,phi)){

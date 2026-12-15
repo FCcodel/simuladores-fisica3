@@ -135,7 +135,43 @@ input[type="range"]::-webkit-slider-thumb {
   border: 3px solid white;
   box-shadow: 0 0 0 1px #ccc;    /* borde finito alrededor */
 }
+#lambda {
+  height: 8px;
+  background: linear-gradient(to right,
+    #d9d0f0 0%,      /* UV */
+    #7159bd 40%,     /* UV, llegando al visible */
+    #8b00ff 40%,     /* 380 nm violeta */
+    #5e54e9 50%,     /* 450 nm azul */
+    #00b4ff 56%,     /* 495 nm celeste */
+    #00d060 61%,     /* 530 nm verde */
+    #ffe600 69%,     /* 580 nm amarillo */
+    #ff8c00 73%,     /* 610 nm naranja */
+    #ff2a00 79%,     /* 650 nm rojo */
+    #b00000 93%,     /* 750 nm fin del visible */
+    #3a2020 100%     /* IR */
+  );
+}
+/* Escala UV / Visible / IR debajo del slider */
+.escala-espectro {
+  display: flex;
+  font-size: 0.7rem;
+  color: #5b5f6b;
+  margin-top: 0.3rem;
+}
+.escala-espectro span {
+  text-align: center;
+}
 
+/* Etiqueta de color con la región del espectro */
+.etiqueta {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
 
 
 /* Tarjetitas de resultados */

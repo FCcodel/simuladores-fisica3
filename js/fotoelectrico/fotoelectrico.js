@@ -58,6 +58,19 @@ function potencialFrenado(lambda, phi) {
 }
 
 
+// Región del espectro x la longitud de onda
+function regionEspectro(lambda) {
+  if (lambda < 380)  return { nombre: "Ultravioleta",      color: "#8a6bd1" };
+  if (lambda < 450)  return { nombre: "Visible · violeta", color: "#7a00e6" };
+  if (lambda < 495)  return { nombre: "Visible · azul",    color: "#2b4bff" };
+  if (lambda < 570)  return { nombre: "Visible · verde",   color: "#1a9e4a" };
+  if (lambda < 590)  return { nombre: "Visible · amarillo",color: "#c9a800" };
+  if (lambda < 620)  return { nombre: "Visible · naranja", color: "#e07000" };
+  if (lambda <= 750) return { nombre: "Visible · rojo",    color: "#d42a00" };
+  return { nombre: "Infrarrojo", color: "#6b2a2a" };
+}
+
+
 
 
 /* pruebas

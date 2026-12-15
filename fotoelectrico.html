@@ -26,8 +26,16 @@
       <div class="controles"> 
           <section class="panel">
           <h2>Luz incidente</h2>
-          <label for="lambda">Longitud de onda λ: <span id="lambda-valor">300</span> nm</label>
-          <input type="range" id="lambda" min="100" max="800" value="300">  <!-- la barra selectora que arranca en 300. -->
+          <label for="lambda"> Longitud de onda λ: <span id="lambda-valor">300</span> nm
+            <span id="region" class="etiqueta"></span>
+          </label>
+          <input type="range" id="lambda" min="100" max="800" value="300">
+          <div class="escala-espectro">
+            <span style="width: 40%">UV</span>
+            <span style="width: 53%">Visible</span>
+            <span style="width: 7%">IR</span>
+          </div>
+
         </section>
 
         <section class="panel">
