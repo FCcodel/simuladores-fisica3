@@ -120,7 +120,7 @@ function actualizar() {
     textoKmax.textContent = kmax.toFixed(2);
     textoFrenado.textContent = frenado.toFixed(2);
     textoCorte.textContent = corte.toFixed(2);
-    textoVmax.textContent = vMax.toFixed(2);
+    textoVmax.textContent = (vMax / 1000).toFixed(0);
     //indico si hay emision o no
 
     if (hayEmision(lambda,phi)){
