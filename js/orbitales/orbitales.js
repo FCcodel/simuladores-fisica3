@@ -81,6 +81,25 @@ function radioMasProbable(n, l, Z = 1) {
 }
 
 
+// Probabilidad de encontrar al electrón entre dos radios
+// área bajo la curva P(r) = ∫ P(r) dr a la antigua: suma de rectangulitos
+function probabilidadEntre(n, l, r1, r2, Z = 1) {
+  const dr = 0.001;                    // ancho de cada rectangulito
+  let suma = 0;
+
+  for (let r = r1; r < r2; r += dr) {
+    suma += probabilidadRadial(n, l, r, Z) * dr;    // altura × ancho  y sumo los rectangulos. eso me da el area bajo la curva. 
+  }
+  return suma.toFixed(3);
+}
+
+
+
+
+
+
+
+
 /*
 FUENTES:
 https://courses.physics.oregonstate.edu/problem/23741.pdf

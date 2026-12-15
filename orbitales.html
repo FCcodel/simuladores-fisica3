@@ -21,7 +21,9 @@
     <h1>Orbitales del átomo de hidrógeno</h1>
     <div class = "sim">
 
+      <!--IZQUIERDA-->
       <div class="controles">
+
         <section class="panel">
           <h2>Estado cuántico</h2>
 
@@ -36,8 +38,60 @@
           <label for="l">Número cuántico orbital ℓ</label>
           <select id="l"></select>
         </section>
-      </div>    
 
+        <section class="panel">
+          <h2>Probabilidad entre dos radios</h2>
+          <label for="r1">Desde r₁ (en a₀)</label>
+          <input type="number" id="r1" value="1" min="0">
+          <label for="r2">Hasta r₂ (en a₀)</label>
+          <input type="number" id="r2" value="100" min="0">
+          <p class="resultado-prob">P(r₁ &lt; r &lt; r₂) = <strong><span id="prob">—</span></strong></p>
+        </section>
+
+        <div class="grafico-caja">
+          <h3>Conceptos clave</h3>
+
+          <details>
+            <summary>¿Qué es un orbital?</summary>
+            <p>No es una órbita: es la región del espacio donde es probable encontrar al electrón, una "nube" de probabilidad. La describe la función de onda ψ, y |ψ|² es la densidad de probabilidad.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué es el número cuántico n?</summary>
+            <p>El número cuántico principal. Determina la energía del estado, E = −13,6 eV / n², y el tamaño del orbital. Toma los valores 1, 2, 3…</p>
+          </details>
+
+          <details>
+            <summary>¿Qué es el número cuántico ℓ?</summary>
+            <p>El número cuántico orbital. Determina el orbital (s, p, d, f) y el momento angular L = √(ℓ(ℓ+1)) ħ. Va de 0 a n − 1.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué es el número cuántico mℓ?</summary>
+            <p>El número cuántico magnético. Determina la orientación del orbital en el espacio. Va de −ℓ a +ℓ.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué es el espín mₛ?</summary>
+            <p>El cuarto número cuántico: puede valer +½ o −½. Por eso cada subcapa tiene 2(2ℓ+1) estados y cada capa, 2n².</p>
+          </details>
+
+          <details>
+            <summary>¿Qué es la probabilidad radial P(r)?</summary>
+            <p>La probabilidad por unidad de longitud de encontrar al electrón a una distancia r del núcleo, en cualquier dirección. Es P(r) = 4πr²|ψ|² (ec. 42.24 del Serway), que con la parte radial queda P(r) = r² R(r)².</p>
+          </details>
+
+          <details>
+            <summary>¿Qué significa a₀?</summary>
+            <p>a₀ = 0,0529 nm. En el modelo de Bohr es el radio de la órbita n = 1. En la mecánica cuántica es la distancia más probable del electrón en el estado 1s. </p>
+          </details>
+        </div>
+
+      </div>
+
+
+<!-- DERECHA  -->
+ 
         <section>
           <div class="resultados">
             

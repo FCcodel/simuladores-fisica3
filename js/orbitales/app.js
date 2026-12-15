@@ -10,6 +10,9 @@ const textoRadio = document.getElementById("radioMasProbable");
 const estadosCuanticosN = document.getElementById("estadosCuanticosN");
 const estadosCuanticosNL = document.getElementById("estadosCuanticosNL");   
 const cantidadMovAng = document.getElementById("cantMovAng");
+const radio1 = document.getElementById("r1");
+const radio2 = document.getElementById("r2");
+const probabilidadR1R2 = document.getElementById("prob");
 
 function seleccionarL() {
   const n = Number(selectN.value);
@@ -84,6 +87,9 @@ function actualizar() {
   const l = Number(selectL.value);
   const radioMasPr = radioMasProbable(n, l);
 
+  const r1 = Number(radio1.value);
+  const r2 = Number(radio2.value);
+
   textoOrbital.textContent  = nombreOrbital(n, l);
   textoEnergia.textContent = energia(n).toFixed(2);
   textoRadio.textContent   = radioMasPr.toFixed(3);
@@ -91,15 +97,33 @@ function actualizar() {
   estadosCuanticosNL.textContent = 2*(2*l + 1);
   cantidadMovAng.textContent =  Math.sqrt(l*(l+1));
 
+    if (radio1.value === "" || radio2.value === "") {
+    probabilidadR1R2.textContent = "Ingresá los dos radios";
+    probabilidadR1R2.style.color = "#5b5f6b";       
+  } else if (r1 < 0 || r2 < 0) {
+    probabilidadR1R2.textContent = "Los radios no pueden ser negativos";
+    probabilidadR1R2.style.color = "#b42318";      
+  } else if (r2 <= r1) {
+    probabilidadR1R2.textContent = "r₂ tiene que ser mayor que r₁";
+    probabilidadR1R2.style.color = "#b42318";
+  } else {
+    probabilidadR1R2.textContent = (probabilidadEntre(n, l, r1, r2) * 100).toFixed(1) + " %";
+    probabilidadR1R2.style.color = "";              
+  }
+
+
   actualizarGrafico(n, l,radioMasPr);
 }
 
 
+radio1.addEventListener("input", actualizar);
+radio2.addEventListener("input", actualizar);
 selectN.addEventListener("change", () => {
   seleccionarL();       // primero rearmo las opciones de ℓ
   actualizar();    // después recalculo
 });
 selectL.addEventListener("change", actualizar);
+
 
 // ----- Al abrir la página -----
 seleccionarL();

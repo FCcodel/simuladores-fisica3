@@ -273,3 +273,16 @@ details p {
   color: #06070a;
   line-height: 1.6;
 }
+
+
+/*Panel orbitales. probabilidad entre 2 radios */
+.panel input[type="number"] {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #bdbee6;
+}
+
+.resultado-prob {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+}
