@@ -47,8 +47,6 @@ function dibujarExperimento() {
   animacion.fillRect(colector_x, placa_arriba, 10, placa_alto);
 
   // Circuito - cables que bajan de las placas y se unen abajo 
-  // faltan los polos 
-
   animacion.beginPath();
   animacion.moveTo(emisor_x + 5, placa_arriba + placa_alto);
   animacion.lineTo(emisor_x + 5, 285);
@@ -104,11 +102,13 @@ function dibujarExperimento() {
 let electrones = [];        // lista de electrones que salen del emisor si hay efecto fotoelectrico.
 let kmaxActual = 0;         // la K máx se pisa con la que pasamos desde app.js
 let emiteActual = false;    // ¿hay emisión? 
-
+let intensidadActual = 50;
 //la llamo desde app.js
-function configurarAnimacion(kmax, emite) {
+function configurarAnimacion(kmax, emite,intensidad) {
   kmaxActual = kmax;
   emiteActual = emite;
+  intensidadActual = intensidad;
+
 }
 
 // Crea un electrón nuevo pegado al emisor
@@ -137,8 +137,9 @@ function dibujarElectrones() {
  //Se llama sola X veces por segundo.
 function animar() {
   //Si hay emisión lanza un electron
-  if (emiteActual && Math.random() < 0.3) {
-    crearElectron();
+  if (emiteActual && Math.random() < intensidadActual / 100) {   // : es true solo si hf > φ. // el math random en funcion de la intensidad lo que hace basicamente es cuanto más intensa la luz, mas chances hay que salgan electrones. 
+
+    crearElectron(); 
   }
 
 // muevo cada electrón hacia la derecha con velocidad v 

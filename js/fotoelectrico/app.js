@@ -11,6 +11,8 @@ const textoCorte = document.getElementById("corte");
 const textoMensaje = document.getElementById("mensaje");
 const textoVmax = document.getElementById("eVmax");
 const textoRegion = document.getElementById("region");
+const sliderIntensidad = document.getElementById("intensidad")
+const textoIntensidad = document.getElementById("intensidad-valor");
 
 for (const simbolo in MATERIALES) {
     const opcion = document.createElement("option");
@@ -106,6 +108,8 @@ function actualizar() {
 
     const lambda= Number(sliderLambda.value);
     const phi = MATERIALES[selectMaterial.value].phi;
+    const intensidad= Number(sliderIntensidad.value);
+    
 
     //calculo
     const energia = energiaFoton(lambda);
@@ -114,7 +118,7 @@ function actualizar() {
     const corte = lambdaCorte(phi);
     const vMax = velocidadMax(lambda, phi);
     const region = regionEspectro(lambda);
-
+    
     //muestro en pantalla 
     textoLambda.textContent = lambda;
     textoEnergia.textContent = energia.toFixed(2);
@@ -125,6 +129,7 @@ function actualizar() {
     textoVmax.textContent = (vMax / 1000).toFixed(0);
     textoRegion.textContent = region.nombre;
     textoRegion.style.background = region.color;
+    textoIntensidad.textContent = intensidad;
 
     //indico si hay emision o no
 
@@ -138,13 +143,14 @@ function actualizar() {
     }
 
     actualizarGrafico(lambda, phi);
-    configurarAnimacion(kmax, hayEmision(lambda, phi));
+    configurarAnimacion(kmax, hayEmision(lambda, phi),intensidad);
 
 
 }
 
 //puedo mover la barra varias veces.. recalculo. 
 sliderLambda.addEventListener("input", actualizar);
+sliderIntensidad.addEventListener("input", actualizar);
 selectMaterial.addEventListener("change", actualizar);
 
 
