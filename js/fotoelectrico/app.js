@@ -9,6 +9,7 @@ const textoKmax = document.getElementById("kmax");
 const textoFrenado = document.getElementById("frenado");
 const textoCorte = document.getElementById("corte");
 const textoMensaje = document.getElementById("mensaje");
+const textoVmax = document.getElementById("eVmax");
 
 for (const simbolo in MATERIALES) {
     const opcion = document.createElement("option");
@@ -97,6 +98,7 @@ function actualizarGrafico(lambda, phi) {
 
 
 
+
 function actualizar() {
 
     //Asigno las variables 
@@ -109,7 +111,7 @@ function actualizar() {
     const kmax  = energiaCineticaMax(lambda,phi);
     const frenado = potencialFrenado(lambda, phi);
     const corte = lambdaCorte(phi);
-
+    const vMax = velocidadMax(lambda, phi);
 
     //muestro en pantalla 
     textoLambda.textContent = lambda;
@@ -118,7 +120,7 @@ function actualizar() {
     textoKmax.textContent = kmax.toFixed(2);
     textoFrenado.textContent = frenado.toFixed(2);
     textoCorte.textContent = corte.toFixed(2);
-
+    textoVmax.textContent = vMax.toFixed(2);
     //indico si hay emision o no
 
     if (hayEmision(lambda,phi)){

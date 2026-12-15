@@ -28,6 +28,13 @@ function energiaCineticaMax(lambda, phi) {
   return Math.max(0, energiaFoton(lambda) - phi);
 }
 
+function velocidadMax(lambda, phi) {
+  const Kmax = energiaCineticaMax(lambda, phi) * e;   // multiplico por e asi queda en eV
+  return Math.sqrt(2 * Kmax / me);                     // en m/s
+}
+
+
+
 // ¿Hay emisión? Solo si la energía del fotón supera la función trabajo.. 
 function hayEmision(lambda, phi) {
   return energiaFoton(lambda) > phi;
