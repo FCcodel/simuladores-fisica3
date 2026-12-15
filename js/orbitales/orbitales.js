@@ -63,7 +63,7 @@ function probabilidadRadial(n, l, r, Z = 1) {
 
 function radioMasProbable(n, l, Z = 1) {
 
-  const incremento = 0.01;  
+  const incremento = 0.001;  //achico el valor del incremento para obtener aun mas precisión en el resultado 
   let radioMasProbable = 0;
   let probabilidadMaxima = 0;
 

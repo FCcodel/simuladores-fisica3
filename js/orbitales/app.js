@@ -9,7 +9,6 @@ const textoEnergia = document.getElementById("energia");
 const textoRadio = document.getElementById("radioMasProbable");
 
 
-
 function seleccionarL() {
   const n = Number(selectN.value);
   selectL.innerHTML = "";                 // borra las opciones viejas
@@ -25,7 +24,8 @@ function seleccionarL() {
 //reutilizo el codigo de fotoelectrico para hacer el grafico de probabilidad radial.
 
 const grafico = new Chart(document.getElementById("grafico"), {   //creo el grafico 
-type: "scatter",
+
+    type: "scatter",
   data: {
     datasets: [  
       {
@@ -55,17 +55,15 @@ type: "scatter",
 
     scales: {
       x: { min: 0, max: 30, title: { display: true, text: "Distancia al núcleo- r (a₀)" } },  
-      y: { min: -2, max: 5, title: { display: true, text: "P(r) (1/a₀)" }, grid: {
-          color:     (ctx) => ctx.tick.value === 0 ? "#0a0a0a" : "#e4e6ee",
-          lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1,
-        },
+      y: { min: 0, title: { display: true, text: "P(r) (1/a₀)" },  //le saque el maximo para que sea dinamico, sino en algunos estados quedaba mal la curva. 
     },
   },
 },
 });
 
-function actualizarGrafico(n, l) {
-    const radioMax = n * n ; // porque los radios de los estados del H son N2.a0
+//Recibe los numeros cuanticos y el radio pico que le pasa el metodo actualizar.
+function actualizarGrafico(n, l,rMax) {
+    const radioMax = 2* (n * n) ; // es hasta donde dibujo el eje porque si bien los radios de los estados del H son N2.a0, multiplico por 2 para que la escala permita visualizar bien el pico. sino queda una exponencial chata. 
 
      const puntos = [];
 
@@ -74,7 +72,8 @@ function actualizarGrafico(n, l) {
   }
 
   grafico.data.datasets[0].data = puntos;
-  grafico.options.scales.x.max = radioMax;
+  grafico.options.scales.x.max = radioMax;   // topeo el eje x 
+  grafico.data.datasets[1].data = [{ x: rMax, y: probabilidadRadial(n, l, rMax) }];  //El circulo va en x = radio más probable, y = Probabilidad en en ese punto..
   grafico.update();
 }
 
@@ -87,7 +86,7 @@ function actualizar() {
   textoEnergia.textContent = energia(n).toFixed(2);
   textoRadio.textContent   = radioMasPr.toFixed(3);
 
-  actualizarGrafico(n, l);
+  actualizarGrafico(n, l,radioMasPr);
 }
 
 
