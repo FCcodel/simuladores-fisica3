@@ -38,14 +38,40 @@
         </section>
       </div>    
 
+        <section>
+          <div class="resultados">
+            
+            <div class="dato">
+              <span class="dato__titulo">Orbital</span>
+              <span class="dato__valor"><span id="orbital">—</span></span>
+            </div>
+            <div class="dato">
+              <span class="dato__titulo">Energía</span>
+              <span class="dato__valor"><span id="energia">—</span> eV</span>
+            </div>
+            <div class="dato">
+              <span class="dato__titulo">Radio más probable</span>
+              <span class="dato__valor"><span id="radioMasProbable">—</span> a₀</span>
+            </div>
+
+          </div>
+
+        <div class="grafico-caja">
+          <h3>Densidad de probabilidad radial P(r)</h3>
+          <canvas id="grafico"></canvas>
+        </div>
+
+      </section> 
+
 
 
     </div>
   </main>
-  
 
-</html>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/constantes.js"></script>
+  <script src="js/orbitales/orbitales.js"></script>
+  <script src="js/orbitales/app.js"></script>
 
-<script src="js/orbitales/orbitales.js"></script>
 </body>
 </html>

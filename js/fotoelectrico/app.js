@@ -61,7 +61,7 @@ type: "scatter",
       x: { min: 0, max: 30, title: { display: true, text: "Frecuencia f (×10¹⁴ Hz)" } },  
       y: { min: -8, max: 12, title: { display: true, text: "Energia cinetica máx. (eV)" }, grid: {
           color:     (ctx) => ctx.tick.value === 0 ? "#0a0a0a" : "#e4e6ee",
-          lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1,
+          lineWidth: (ctx) => ctx.tick.value === 0 ? 2 : 1, 
         },
     },
   },
