@@ -116,6 +116,7 @@ function dibujarElectrones() {
     animacion.beginPath();
     animacion.arc(e.x, e.y, 4, 0, 2 * Math.PI);
     animacion.fill();
+    animacion.shadowBlur = 0;
   }
 }
 
@@ -130,7 +131,8 @@ function animar() {
   for (const e of electrones) {
     e.x = e.x + e.v;
   }
-  
+    electrones = electrones.filter((e) => e.x < colector_x);  // me quedo solo con los electrones que todavia no llegaron al colector 
+
   
   dibujarExperimento();
   dibujarElectrones();
