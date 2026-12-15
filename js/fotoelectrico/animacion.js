@@ -48,42 +48,56 @@ function dibujarExperimento() {
 
   // Circuito - cables que bajan de las placas y se unen abajo 
   // faltan los polos 
-  animacion.strokeStyle = "rgba(255, 255, 255, 0.6)";
+
   animacion.beginPath();
   animacion.moveTo(emisor_x + 5, placa_arriba + placa_alto);
   animacion.lineTo(emisor_x + 5, 285);
+  animacion.moveTo(colector_x + 5, placa_arriba + placa_alto);
   animacion.lineTo(colector_x + 5, 285);
-  animacion.lineTo(colector_x + 5, placa_arriba + placa_alto);
   animacion.stroke();
 
-  // Voltimetro 
+  // cable donde va el amperimetro y bateria en serie
+  animacion.beginPath();
+  animacion.moveTo(emisor_x + 5, 285);
+  animacion.lineTo(colector_x + 5, 285);
+  animacion.stroke();
+
+  //cable para el V en paralelo
+  animacion.beginPath();
+  animacion.moveTo(emisor_x + 5, 255);
+  animacion.lineTo(colector_x + 5, 255);
+  animacion.stroke();
+
+  animacion.fillStyle = "#1b264b";                 
+  animacion.fillRect(296, 275, 14, 20);
+  animacion.fillStyle = "white";
+  animacion.fillRect(296, 279, 4, 12);             // una linea corta y gruesa
+  animacion.fillRect(307, 272, 2, 26);            // una linea mas fina
+
+  // Voltímetro 
   animacion.fillStyle = "#0b1020";
   animacion.beginPath();
-  animacion.arc(410, 285, 14, 0, 2 * Math.PI);
+  animacion.arc(405, 255, 12, 0, 2 * Math.PI);
   animacion.fill();
   animacion.stroke();
 
-// Amperimetro 
-  animacion.fillStyle = "#0b1020";
+  // Amperímetro 
   animacion.beginPath();
-  animacion.arc(605, 265, 10, 0, 2 * Math.PI);
+  animacion.arc(505, 285, 12, 0, 2 * Math.PI);
   animacion.fill();
   animacion.stroke();
 
-
-
-  // Textos
+  
   animacion.fillStyle = "white";
   animacion.font = "14px system-ui";
   animacion.textAlign = "center";
-  animacion.fillText("V", 410, 287);
-  animacion.fillText("A", 605, 267);
-  animacion.fillText("-", 200, 250);
-  animacion.fillText("+", 610, 250); // text, x,y
+  animacion.fillText("V", 405, 260);
+  animacion.fillText("A", 505, 290);
+  animacion.fillText("−", 288, 278);               // polo negativo de la batería
+  animacion.fillText("+", 318, 278);               // polo positivo de la batería
   animacion.fillText("Emisor (E)", emisor_x + 5, 80);
   animacion.fillText("Colector (C)", colector_x + 5, 80);
-  
-  
+
 }
 
 
@@ -116,8 +130,8 @@ function dibujarElectrones() {
     animacion.beginPath();
     animacion.arc(e.x, e.y, 4, 0, 2 * Math.PI);
     animacion.fill();
-    animacion.shadowBlur = 0;
   }
+  animacion.shadowBlur = 0;
 }
 
  //Se llama sola X veces por segundo.
