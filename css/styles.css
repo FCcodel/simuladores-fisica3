@@ -255,3 +255,19 @@ input[type="range"]::-webkit-slider-thumb {
   height: auto;
   border-radius: 12px;
 }
+
+
+/* ===== CONCEPTOS CLAVE ===== */
+details {
+  border-top: 1px solid #e4e6ee;
+  padding: 0.7rem 0;
+}
+summary {
+  cursor: pointer;          /* manito al pasar el mouse */
+  font-weight: 600;
+}
+details p {
+  margin-top: 0.5rem;
+  color: #5b5f6b;
+  line-height: 1.6;
+}
